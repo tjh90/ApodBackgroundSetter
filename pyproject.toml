@@ -10,6 +10,7 @@ readme = "README.md"
 license = {text = "AGPLv3"}
 requires-python = ">=3.14"
 dependencies = [
+    "platformdirs>=4.16.0",
     "requests>=2.34.2",
 ]
 
@@ -53,4 +54,4 @@ ignore = [
 [tool.ruff.lint.isort]
 # `src/` is a flat directory of top-level modules rather than a package, so
 # ruff cannot infer that these are first-party by name alone.
-known-first-party = ["ApodApiRequest", "BackgroundSetter"]
+known-first-party = ["ApodApiRequest", "ApodBackgroundSetter", "BackgroundSetter"]

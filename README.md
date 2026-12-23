@@ -6,12 +6,13 @@ Sets a desktop background to the [Astronomy Picture of the Day](https://science.
 
 ## Getting Started
 
-Pictures are fetched from the [APOD Basic JSON API](https://science.nasa.gov/apod).
+Pictures are fetched from the [APOD Basic JSON API](https://science.nasa.gov/wp-json/wp/v2/apod-basic).
 
 ## Prerequisites
 
-- Python 3.8+
+- Python 3.14+ (uv will download it if needed)
 - [uv](https://docs.astral.sh/uv/getting-started/installation/)
+- [feh](https://feh.finalrewind.org) (Linux only)
 
 ## Running
 
@@ -27,6 +28,13 @@ Pictures are fetched from the [APOD Basic JSON API](https://science.nasa.gov/apo
     ```bash
     uv run src/ApodBackgroundSetter.py
     ```
+
+The picture is saved to a per-user data directory:
+
+- Windows: `%LOCALAPPDATA%\ApodBackgroundSetter`
+- Linux: `~/.local/share/ApodBackgroundSetter` (or under `$XDG_DATA_HOME`, if set)
+
+If the day's APOD is not an image (for example, a video), the background is left unchanged.
 
 ## Testing
 

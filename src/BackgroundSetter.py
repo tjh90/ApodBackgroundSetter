@@ -14,7 +14,7 @@ def set_background_image(img_path: str):
     Sets the background image of the application.
 
     Args:
-        imgPath (str): The path to the image file to be set as the background.
+        img_path (str): The path to the image file to be set as the background.
     Raises:
         OSError: If Windows rejects the change, or feh is not installed.
         subprocess.CalledProcessError: If feh fails.

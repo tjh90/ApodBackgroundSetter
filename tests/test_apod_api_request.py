@@ -63,7 +63,6 @@ class GetApodImageUrlTest(unittest.TestCase):
             result, "https://assets.science.nasa.gov/dynamicimage/apod.jpg"
         )
         get.assert_called_once_with(_APOD_URL, timeout=_TIMEOUT)
-        response.raise_for_status.assert_not_called()
 
     def test_requests_todays_date_by_default(self):
         response = _make_response(json_data={"media_type": "image", "hdurl": "hd.jpg"})
@@ -138,7 +137,6 @@ class GetApodImageUrlTest(unittest.TestCase):
             result = ApodApiRequest.get_apod_image_url(_APOD_DATE)
 
         self.assertIsNone(result)
-        response.raise_for_status.assert_not_called()
 
     def test_returns_none_for_a_video(self):
         response = _make_response(json_data={"media_type": "video"})
@@ -147,7 +145,6 @@ class GetApodImageUrlTest(unittest.TestCase):
             result = ApodApiRequest.get_apod_image_url(_APOD_DATE)
 
         self.assertIsNone(result)
-        response.raise_for_status.assert_not_called()
 
     def test_returns_none_for_an_iframe(self):
         response = _make_response(json_data={"media_type": "iframe"})
@@ -156,7 +153,6 @@ class GetApodImageUrlTest(unittest.TestCase):
             result = ApodApiRequest.get_apod_image_url(_APOD_DATE)
 
         self.assertIsNone(result)
-        response.raise_for_status.assert_not_called()
 
     def test_returns_none_when_media_type_is_an_unknown_value(self):
         response = _make_response(json_data={"media_type": "gif", "hdurl": "hd.gif"})
@@ -165,7 +161,6 @@ class GetApodImageUrlTest(unittest.TestCase):
             result = ApodApiRequest.get_apod_image_url(_APOD_DATE)
 
         self.assertIsNone(result)
-        response.raise_for_status.assert_not_called()
 
     def test_returns_none_when_hdurl_is_missing(self):
         response = _make_response(
@@ -179,7 +174,6 @@ class GetApodImageUrlTest(unittest.TestCase):
             result = ApodApiRequest.get_apod_image_url(_APOD_DATE)
 
         self.assertIsNone(result)
-        response.raise_for_status.assert_not_called()
 
     def test_raises_http_error_on_a_failed_request(self):
         for status_code in (400, 404, 429, 500, 503):

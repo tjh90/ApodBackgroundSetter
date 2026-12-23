@@ -58,8 +58,7 @@ def get_apod_image_url(apod_date: datetime.date | None = None) -> str | None:
         response = _request_apod(apod_date - datetime.timedelta(days=1))
 
     # Raise an HTTPError if the request was not successful.
-    if requests.codes.ok != response.status_code:
-        response.raise_for_status()
+    response.raise_for_status()
 
     # Parse the JSON response and check the media type.
     json_response = response.json()
